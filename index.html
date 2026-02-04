@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nile City Travel</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        header {
+            background-color: #fd690d;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Logo */
+        .logo-fade {
+            width: 400px;
+            display: block;
+            margin: 50px auto;
+            opacity: 0;
+            animation: fadeInOut 3s infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%   { opacity: 0; transform: scale(0.9); }
+            25%  { opacity: 1; transform: scale(1); }
+            75%  { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.9); }
+        }
+
+        section {
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        #home {
+            background-color: #e9ecef;
+        }
+
+        /* Trip Cards */
+        .trip-card {
+            border: 1px solid #ddd;
+            padding: 25px;
+            margin: 15px;
+            display: inline-block;
+            width: 250px;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .trip-card:hover,
+        .trip-card.selected,
+        .trip-card:active {
+            background-color: #fd690d;
+            color: white;
+            transform: scale(0.97);
+        }
+
+        /* Contact */
+        .phone {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: #fd690d;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav {
+                margin-top: 10px;
+            }
+
+            nav a {
+                font-size: 16px;
+                margin: 5px;
+            }
+
+            .logo-fade {
+                width: 220px;
+                margin: 30px auto;
+            }
+
+            .trip-card {
+                width: 90%;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Nile City Travel</h1>
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#trips">الرحلات</a>
+        <a href="#contact">تواصل معنا</a>
+    </nav>
+</header>
+
+<section id="home">
+    <img src="logo.jpg-removebg-preview.png" class="logo-fade">
+</section>
+
+<section id="trips">
+    <h2>رحلاتنا</h2>
+
+    <div class="trip-card" onclick="selectTrip(event,'omra.html')">
+        <h3>رحلة عمرة</h3>
+    </div>
+
+    <div class="trip-card" onclick="selectTrip(event,'sharm.html')">
+        <h3>رحلة شرم الشيخ</h3>
+    </div>
+
+    <div class="trip-card" onclick="selectTrip(event,'hurghada.html')">
+        <h3>رحلة الغردقة</h3>
+    </div>
+
+    <div class="trip-card" onclick="selectTrip(event,'dahab.html')">
+        <h3>رحلة دهب</h3>
+    </div>
+
+    <div class="trip-card" onclick="selectTrip(event,'northcoast.html')">
+        <h3>رحلة الساحل الشمالي</h3>
+    </div>
+
+    <div class="trip-card" onclick="selectTrip(event,'matrouh.html')">
+        <h3>رحلة مرسى مطروح</h3>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>تواصل معنا</h2>
+    <a href="tel:01208316131" class="phone">📞 01208316131</a>
+</section>
+
+<footer>
+    © 2026 جميع الحقوق محفوظة
+</footer>
+
+<script>
+    function selectTrip(event, pageUrl) {
+        const cards = document.querySelectorAll('.trip-card');
+        cards.forEach(card => card.classList.remove('selected'));
+
+        event.currentTarget.classList.add('selected');
+
+        setTimeout(() => {
+            window.location.href = pageUrl;
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
